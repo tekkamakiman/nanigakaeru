@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>何が買える？</title>
+<meta name="description" content="国家予算、五輪、大屋根リング、長者番付。巨大な金額を1円残らず使い切るショッピングゲーム。">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell" id="shell">
+
+<header class="top">
+  <div class="brand-row">
+    <h1 class="brand" data-site-name>何が買える？</h1>
+    <div class="top-btns">
+      <button class="btn ghost sm" id="btn-info" type="button">出典・ランキング</button>
+      <button class="btn ghost sm" id="btn-help" type="button">遊び方</button>
+    </div>
+  </div>
+  <div class="hero-title" id="hero-title" aria-live="polite">
+    <h2 class="ht-main" id="ht-main"></h2>
+    <p class="ht-sub" data-site-tagline></p>
+  </div>
+  <section class="ladder-wrap" aria-label="主人公を選ぶ">
+    <div class="ladder" id="ladder" role="group" aria-label="主人公（金額の小さい順）"></div>
+  </section>
+</header>
+
+<section class="ledger" id="ledger" aria-label="残り予算">
+  <div class="ledger-in">
+    <div class="ledger-head">
+      <span class="lh-per">残り予算</span>
+      <div class="lh-right">
+        <span class="timer" id="timer" aria-label="経過時間">⏱ 0:00.0</span>
+        <button class="btn ghost sm" id="btn-reset" type="button">やり直す</button>
+        <button class="btn solid sm" id="btn-settle" type="button">精算する</button>
+      </div>
+    </div>
+    <div class="odo-box"><div class="odo" id="odo" aria-hidden="true"></div></div>
+    <p class="sr-only" id="odo-sr" role="status"></p>
+    <div class="sub-line"><span class="kanji" id="kanji"></span><span class="dot" aria-hidden="true">・</span><span id="spent-line"></span></div>
+    <div class="bar" id="bar" aria-hidden="true"><div class="zone"></div><div class="ghost" id="bar-ghost"></div><div class="fill" id="bar-fill"></div></div>
+    <div class="zone-note" id="zone-note"></div>
+  </div>
+</section>
+
+<main class="main">
+  <section class="tools" aria-label="絞り込み">
+    <div class="tools-row">
+      <label class="f search"><span class="sr-only">商品を検索</span><input type="search" id="q" placeholder="商品を検索（例：新幹線）" autocomplete="off"></label>
+      <button class="icon-btn" id="btn-filters" type="button" aria-expanded="false" aria-controls="filters">絞り込み</button>
+    </div>
+    <div class="filters" id="filters">
+      <label class="f"><span class="sr-only">価格帯</span>
+        <select id="band">
+          <option value="all">すべての価格帯</option>
+          <option value="0">1万円まで</option>
+          <option value="1">1万円〜100万円</option>
+          <option value="2">100万円〜1億円</option>
+          <option value="3">1億円〜1兆円</option>
+          <option value="4">1兆円以上</option>
+        </select></label>
+      <label class="f"><span class="sr-only">カテゴリ</span>
+        <select id="cat">
+          <option value="all">すべてのカテゴリ</option>
+          <option value="hero">この主人公の名物</option>
+          <option value="food">食・日用品</option>
+          <option value="gadget">家電・服・趣味</option>
+          <option value="big">乗り物・不動産・高級品</option>
+          <option value="proj">国・巨大事業</option>
+          <option value="tweak">端数調整</option>
+        </select></label>
+      <label class="f"><span class="sr-only">並び順</span>
+        <select id="sort">
+          <option value="desc">価格が高い順</option>
+          <option value="asc">価格が安い順</option>
+          <option value="owned">購入済みを上に</option>
+        </select></label>
+    </div>
+    <div class="mult" id="mult" role="group" aria-label="買う／売るボタン1回あたりの数量">
+      <span class="mult-l">1回の数量</span>
+      <button type="button" data-m="1" class="on" aria-pressed="true">×1</button>
+      <button type="button" data-m="10" aria-pressed="false">×10</button>
+      <button type="button" data-m="100" aria-pressed="false">×100</button>
+      <button type="button" data-m="1000" aria-pressed="false">×1,000</button>
+      <button type="button" data-m="10000" aria-pressed="false">×1万</button>
+    </div>
+  </section>
+
+  <p class="shelf-note" id="shelf-note"></p>
+  <ul class="shelf" id="shelf"></ul>
+
+  <footer class="foot">
+    <p>価格はすべて概数・目安です（日本の実勢相場を丸めた値。ドル建ては1ドル＝<span id="usdjpy"></span>円換算）。実際の予算執行・購入を表すものではありません。</p>
+    <p>金額と出典を淡々と並べるだけで、特定の政党・政策・人物への評価は行いません。カードの絵はイメージです。棚の発想は Neal.fun の「Spend Bill Gates' Money」ほかから着想を得ています。</p>
+  </footer>
+</main>
+
+</div>
+<div class="stamp" id="stamp" aria-hidden="true"></div>
+
+<div id="fx-layer" aria-hidden="true"></div>
+
+<!-- 出典・ランキング -->
+<dialog class="dlg form-dlg" id="dlg-info" aria-label="この金額について">
+  <div class="card-form info-form">
+    <h2>この金額について</h2>
+    <div id="hero-info-body" class="hero-info-body"></div>
+    <section class="rank" id="rank" aria-label="週間ランキング">
+      <h2>今週のランキング</h2>
+      <div id="rank-body"></div>
+    </section>
+    <div class="btn-row"><button class="btn" id="info-close" type="button">閉じる</button></div>
+  </div>
+</dialog>
+
+<!-- レシート（精算・使い切り） -->
+<dialog class="dlg" id="dlg-receipt" aria-label="レシート">
+  <div class="rc-wrap">
+    <div class="printer" aria-hidden="true"></div>
+    <div class="rc-scroll" id="rc-scroll">
+      <div class="receipt" id="rc-paper"></div>
+    </div>
+    <div class="rc-actions" id="rc-actions">
+      <div id="rc-extras"></div>
+      <div class="btn-row">
+        <button class="btn solid" id="rc-share" type="button">シェア画像をつくる</button>
+        <button class="btn" id="rc-again" type="button">もう一度</button>
+        <button class="btn ghost" id="rc-close" type="button">閉じる</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- シェア画像 -->
+<dialog class="dlg" id="dlg-share" aria-label="シェア画像">
+  <div class="sh-wrap">
+    <div class="sh-stage" id="share-stage">
+      <canvas id="share-canvas" width="1200" height="630" aria-label="称号つき要約カード"></canvas>
+      <div class="sh-scan" aria-hidden="true"></div>
+    </div>
+    <p class="sh-msg" id="share-msg" role="status"></p>
+    <div class="btn-row">
+      <button class="btn solid" id="share-dl" type="button" disabled>PNGを保存</button>
+      <button class="btn" id="share-native" type="button" hidden>共有する</button>
+      <button class="btn ghost" id="share-close" type="button">閉じる</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 金額を指定して主人公を追加 -->
+<dialog class="dlg form-dlg" id="dlg-custom" aria-label="金額を指定">
+  <form class="card-form" id="custom-form" method="dialog">
+    <h2>金額を指定して主人公を追加</h2>
+    <label>名前（12文字まで）<input id="cu-name" maxlength="12" required placeholder="例：貯金"></label>
+    <div class="amt-row">
+      <label>金額<input id="cu-amt" type="number" min="1" step="any" inputmode="decimal" required placeholder="例：3000"></label>
+      <label>単位<select id="cu-unit"><option value="1">円</option><option value="10000" selected>万円</option><option value="100000000">億円</option><option value="1000000000000">兆円</option></select></label>
+    </div>
+    <p class="cu-prev" id="cu-prev">金額を入力してください</p>
+    <div class="btn-row">
+      <button class="btn solid" id="cu-ok" type="submit">追加して始める</button>
+      <button class="btn ghost" id="cu-cancel" type="button">やめる</button>
+    </div>
+    <p class="small">カスタム主人公はこの端末に保存されます。ランキングの対象外で、自己ベストだけ記録されます。</p>
+  </form>
+</dialog>
+
+<!-- 遊び方 -->
+<dialog class="dlg form-dlg" id="dlg-help" aria-label="遊び方">
+  <div class="card-form">
+    <h2>遊び方</h2>
+    <ol class="how">
+      <li>上の帯から主人公（予算）を選びます。まずは「年末ジャンボ」で操作を覚えましょう。緑の残高バーは画面上に追随します。</li>
+      <li>カードの「買う」「売る」で売り買いします。長押しで連続購入、×10／×100／×1,000や「Max」でまとめ買いもできます。</li>
+      <li>日用品には「全国民に配る」ボタンがあります。1.23億人分になると、うまい棒でも約18億円です。</li>
+      <li>残高をちょうど0円にすると使い切り達成。最初の購入からのタイムが自己ベストとして記録されます。1円募金・5円お賽銭が端数調整の味方です。</li>
+      <li>使い切らなくても「精算する」でいつでもレシートを発行できます。残額は返納されます。</li>
+    </ol>
+    <div class="btn-row"><button class="btn solid" id="help-close" type="button">はじめる</button></div>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/data-heroes.js"></script>
+<script src="js/data-items.js"></script>
+<script src="js/util.js"></script>
+<script src="js/odometer.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/titles.js"></script>
+<script src="js/ranking.js"></script>
+<script src="js/receipt.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
