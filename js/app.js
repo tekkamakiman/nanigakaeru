@@ -72,9 +72,11 @@
     $('#hero-info-body').innerHTML = info;
     tickTimer();
     var am = /^([\d.,]+)(.+)$/.exec(H.short(h.budget));
-    $('#ht-main').innerHTML = '<span class="ht-who" title="' + esc(h.name) + '">' + h.emoji + ' ' + esc(h.short) + 'の予算</span>' +
+    var qh = h.q ? '<span class="ht-q">' + esc(h.q) + '</span>' : '';
+    $('#ht-main').innerHTML = qh + '<span class="ht-who" title="' + esc(h.name) + '">' + h.emoji + ' ' + esc(h.short) + 'の予算</span>' +
       '<span class="ht-line">' + (h.per ? '<span class="ht-per">' + esc(h.per) + '</span>' : '') +
       '<b class="ht-amt"><span class="n">' + am[1] + '</span><span class="u">' + am[2] + '</span></b><span class="ht-verb">を使い切れ</span></span>';
+    $('#ht-main').classList.toggle('has-q', !!h.q);
   }
 
   function tickTimer() {
