@@ -171,7 +171,7 @@ button { cursor: pointer; }
 .mult button { flex: 1; border: 0; border-left: 1px solid var(--line); background: transparent; padding: 8px 4px; min-height: 44px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; transition: background-color .14s, color .14s; touch-action: manipulation; }
 .mult button.on { background: var(--money); color: #fff; }
 .shelf-note { font-size: 12.5px; color: var(--ink2); margin: 12px 2px 2px; min-height: 1.2em; }
-.hint { color: var(--blue); font-weight: 700; }
+.hint { color: var(--ink); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---- 棚（カードのグリッド） ---- */
 .shelf { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 16px; padding: 6px 0; }
@@ -191,11 +191,12 @@ button { cursor: pointer; }
 @media (hover: hover) { .card:not(.has):hover { box-shadow: 0 0 0 1px var(--rule), var(--sh-hover); } .card.has:hover { box-shadow: 0 0 0 2px var(--money), var(--sh-hover); } }
 /* 画像エリア：比率・角丸・地色をここで固定。商品写真（<img>）が入っても同じ枠に収まる */
 .ph { position: relative; aspect-ratio: 4 / 3; background: var(--tint); border-radius: var(--r-img); display: grid; place-items: center; overflow: hidden; transition: background-color .3s var(--ease-out); }
-.ph .emo { font-size: clamp(48px, 6.4vw, 72px); line-height: 1; filter: drop-shadow(0 5px 5px rgba(20,32,43,.16)); transition: transform .3s var(--ease-out); }
+.ph .ph-name { padding: 0 12%; text-align: center; font-size: clamp(15px, 1.8vw, 19px); font-weight: 800; line-height: 1.35; color: var(--ink2); transition: transform .3s var(--ease-out); }
+.ph:has(img) .ph-name { display: none; }
 .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8%; }
-@media (hover: hover) { .card:not(.cant):hover .emo { transform: translateY(-3px) scale(1.06); } }
+@media (hover: hover) { .card:not(.cant):hover .ph-name { transform: translateY(-3px) scale(1.06); } }
 .shelf .card.bump .ph { animation: bump .42s var(--ease-out); }
-.shelf .card.bump .emo, .shelf .card.bump .ph img { animation: hop .4s var(--ease-out); }
+.shelf .card.bump .ph-name, .shelf .card.bump .ph img { animation: hop .4s var(--ease-out); }
 @keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(calc(1 - .012 * var(--k, 1))); } 62% { transform: scale(calc(1 + .01 * var(--k, 1))); } 100% { transform: scale(1); } }
 @keyframes hop { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(calc(-4px * var(--k, 1))) scale(calc(1 + .06 * var(--k, 1))); } 100% { transform: none; } }
 /* 個数バッジ：買うと右上に現れ、買い増すたびに弾む */
@@ -218,7 +219,7 @@ button { cursor: pointer; }
 .pr .p .n + .u { margin-left: .08em; }
 .pr small { font-size: 11px; color: var(--ink2); font-variant-numeric: tabular-nums; margin-top: 2px; }
 .pr small.mx { color: var(--ink2); }
-.card.cant .ph .emo, .card.cant .ph img { opacity: .4; }
+.card.cant .ph .ph-name, .card.cant .ph img { opacity: .4; }
 .card.cant .nm b, .card.cant .pr .p, .card.cant .pr .p .u { color: var(--ink3); }
 .card.cant .pr small.mx { color: var(--red); font-weight: 700; }
 /* 操作：[売る] 個数 [買う] ＋ Max ＋ 配る */
@@ -260,7 +261,8 @@ button { cursor: pointer; }
 .float-num, .particle { position: fixed; pointer-events: none; z-index: 70; }
 .float-num { font-weight: 900; font-size: 22px; color: var(--blue); text-shadow: 0 1px 0 #fff, 0 0 8px #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .float-num.spend { color: var(--ink); font-size: 20px; }
-.particle { font-size: 24px; line-height: 1; }
+.particle { width: 28px; height: 28px; border-radius: 50%; background: var(--money) center / cover no-repeat; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.25); }
+.particle.plain { width: 14px; height: 14px; box-shadow: none; }
 #fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
 
 /* ---- 決裁印 ---- */
@@ -413,7 +415,7 @@ dialog.dlg.closing::backdrop { animation: fadeOut .14s ease-out forwards; }
   .card { padding: 7px 7px 9px; border-radius: 15px; margin-bottom: 10px; }
   @supports (grid-template-rows: subgrid) { .card { row-gap: 8px; } }
   .ph { border-radius: 10px; aspect-ratio: 3 / 2; }
-  .ph .emo { font-size: 50px; }
+  .ph .ph-name { font-size: 14px; }
   .badge { top: 6px; right: 6px; font-size: 13px; }
   .nm b { font-size: 13.5px; } .nm small { font-size: 10.5px; }
   .pr { margin-top: 4px; }

@@ -36,14 +36,17 @@
     sh.classList.remove('shake'); void sh.offsetWidth; sh.classList.add('shake');
   };
 
-  /* 配る：絵文字が弾け、大きな数字が跳ねる */
-  fx.burst = function (originEl, emoji, count) {
+  /* 配る：商品の写真チップ（写真がなければ緑の円）が弾け、大きな数字が跳ねる */
+  fx.burst = function (originEl, count) {
     if (H.reduced() || !originEl.animate) return;
     var r = originEl.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     var layer = document.getElementById('fx-layer');
+    var card = originEl.closest ? originEl.closest('.card') : null, pic = card && card.querySelector('.ph img');
+    var src = pic && pic.complete && pic.naturalWidth ? pic.currentSrc || pic.src : '';
     for (var i = 0; i < count; i++) {
       var s = document.createElement('span');
-      s.className = 'particle'; s.textContent = emoji;
+      s.className = 'particle';
+      if (src) { s.style.backgroundImage = 'url("' + src + '")'; } else { s.classList.add('plain'); }
       s.style.left = cx + 'px'; s.style.top = cy + 'px';
       layer.appendChild(s);
       var a = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 150;

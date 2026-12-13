@@ -10,7 +10,7 @@
 
   /* ---------- 主人公・商品 ---------- */
   function toHero(c) {
-    return { id: c.id, emoji: '✍️', name: c.name, short: c.name, budget: c.budget, secret: false, gov: false, custom: true,
+    return { id: c.id, name: c.name, short: c.name, budget: c.budget, secret: false, gov: false, custom: true,
       notes: ['この端末で作成したカスタム主人公です。ランキングの対象外で、自己ベストだけ記録されます。'], sources: [] };
   }
   function allHeroes() { return window.HEROES.concat(state.customs.map(toHero)).sort(function (a, b) { return a.budget - b.budget; }); }
@@ -25,7 +25,7 @@
     ALL = window.ITEMS.slice();
     window.NEST.forEach(function (n) {
       var src = heroById(n.hero);
-      ALL.push({ id: 'p_' + n.hero, emoji: src.emoji, name: n.name, price: src.budget, cat: 'proj', note: n.n || '', dist: false, pin: [], unit: n.u });
+      ALL.push({ id: 'p_' + n.hero, name: n.name, price: src.budget, cat: 'proj', note: n.n || '', dist: false, pin: [], unit: n.u });
     });
     ALL.forEach(function (it) { itemsById[it.id] = it; });
   }
@@ -73,7 +73,7 @@
     tickTimer();
     var am = /^([\d.,]+)(.+)$/.exec(H.short(h.budget));
     var qh = h.q ? '<span class="ht-q">' + esc(h.q) + '</span>' : '';
-    $('#ht-main').innerHTML = qh + '<span class="ht-who" title="' + esc(h.name) + '">' + h.emoji + ' ' + esc(h.short) + 'の予算</span>' +
+    $('#ht-main').innerHTML = qh + '<span class="ht-who" title="' + esc(h.name) + '">' + esc(h.short) + 'の予算</span>' +
       '<span class="ht-line">' + (h.per ? '<span class="ht-per">' + esc(h.per) + '</span>' : '') +
       '<b class="ht-amt"><span class="n">' + am[1] + '</span><span class="u">' + am[2] + '</span></b><span class="ht-verb">を使い切れ</span></span>';
     $('#ht-main').classList.toggle('has-q', !!h.q);
@@ -132,7 +132,7 @@
       var label = priceHTML(it.price);
       var img = C.IMAGE_DIR ? '<img src="' + esc(C.IMAGE_DIR + it.id + (C.IMAGE_EXT || '.webp')) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '';
       return '<li class="card" data-id="' + it.id + '" style="--i:' + Math.min(idx, 18) + '">' +
-        '<div class="ph"><span class="emo" aria-hidden="true">' + it.emoji + '</span>' + img + '<span class="badge" aria-hidden="true"></span></div>' +
+        '<div class="ph"><span class="ph-name" aria-hidden="true">' + esc(it.name) + '</span>' + img + '<span class="badge" aria-hidden="true"></span></div>' +
         '<div class="meta"><div class="nm"><b>' + esc(it.name) + '</b>' + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</div>' +
         '<div class="pr"><span class="p">' + label + '</span>' + exact + '<small class="mx"></small></div></div>' +
         '<div class="ctl"><button type="button" class="b sell" data-act="sell" aria-label="' + esc(it.name) + 'を売る">売る</button>' +
@@ -208,7 +208,7 @@
     var stamped = kind === 'buy' && amt >= stampThreshold(h);
     feel(id, kind, tier, amt, stamped);
     renderLedgerState(); syncAffordability();
-    if (opt && opt.dist) { fx.burst(rows[id].dist, it.emoji, 16); fx.floatText(rows[id].dist, '+' + H.num(n) + it.unit); }
+    if (opt && opt.dist) { fx.burst(rows[id].dist, 16); fx.floatText(rows[id].dist, '+' + H.num(n) + it.unit); }
     if (stamped) {
       fx.stamp(amt >= 1e12 ? (h.gov ? '閣議決定' : '可決') : '決裁', 0.7 + Math.min(1.3, Math.log10(amt) / 10));
     }
@@ -306,7 +306,7 @@
   function renderLadder() {
     var html = allHeroes().map(function (x) {
       return '<button type="button" class="hero' + (x.secret ? ' secret' : '') + (x.boss ? ' boss' : '') + '" aria-pressed="' + (x.id === state.heroId) + '" data-id="' + esc(x.id) + '">' +
-        '<span class="h-n">' + x.emoji + ' ' + esc(x.short) + '</span><span class="h-a">' + H.short(x.budget) + (x.per ? '／' + x.per : '') + '</span></button>';
+        '<span class="h-n">' + esc(x.short) + '</span><span class="h-a">' + H.short(x.budget) + (x.per ? '／' + x.per : '') + '</span></button>';
     }).join('');
     html += '<button type="button" class="hero add" data-add="1"><span class="h-n">＋ 金額を指定</span><span class="h-a">好きな額で遊ぶ</span></button>';
     $('#ladder').innerHTML = html;

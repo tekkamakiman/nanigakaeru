@@ -42,7 +42,7 @@
       h += '<div class="rc-kanji pl">' + H.kanji(st.spent) + '</div>';
       h += '<div class="rc-sum pl"><span>残額（' + (st.remain > 0 ? '返納' : 'なし') + '）</span><span>' + H.yen(st.remain) + '</span></div>';
       if (secret) h += '<div class="rc-note secret pl">※ 使途は公開されていません</div>';
-      if (ctx.kind === 'finish') h += '<div class="rc-note ok pl">★ ぴったり使い切り　' + H.time(ctx.timeMs) + '</div>';
+      if (ctx.kind === 'finish') h += '<div class="rc-note ok pl">ぴったり使い切り　' + H.time(ctx.timeMs) + '</div>';
       else if (st.remain > 0 && st.distinct) h += '<div class="rc-note pl">残額 ' + H.kanji(st.remain) + ' は未使用のまま返納されます</div>';
       h += '<div class="rc-foot pl">金額は概数・遊びです。実際の予算執行ではありません。</div>';
       h += stampHTML(secret);

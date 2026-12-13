@@ -96,3 +96,10 @@
 | surgrobot | https://commons.wikimedia.org/wiki/File:New_Da_Vinci_Xi.jpg | CC BY-SA 4.0 | Alvarogarciamd | 640x480 39KB |
 | aircon | https://commons.wikimedia.org/wiki/File:Panasonic_AIR_CONDITIONER_INDOOR_UNIT_CS-C10KJ2_(2).jpg | CC BY-SA 4.0 | Dinkun Chen | 640x355 20KB |
 | xbuy | https://commons.wikimedia.org/wiki/File:Twitter_Logo_NYC_Office.jpg | CC BY-SA 4.0 | MainlyTwelve | 640x427 43KB |
+| falcon | https://commons.wikimedia.org/wiki/File:Liftoff_of_the_upgraded_Falcon_9_(1).jpg | CC0 | SpaceX | 640x427 16KB |
+| game | https://commons.wikimedia.org/wiki/File:Nintendo_Switch_game_card_-_1.jpg | CC BY-SA 4.0 | Kyu3a | 640x480 65KB |
+| m365 | https://commons.wikimedia.org/wiki/File:Microsoft_365.jpg | Public domain | KK IN HK | 640x427 16KB |
+| winpc | https://commons.wikimedia.org/wiki/File:Microsoft_Surface_Laptop_7.jpg | CC0 | StrangeApparition2011 | 480x640 29KB |
+| xbox | https://commons.wikimedia.org/wiki/File:Xbox_Series_X_2.jpg | CC BY-SA 4.0 | Der. Bellemer | 546x640 19KB |
+| starlink | https://commons.wikimedia.org/wiki/File:Starlink_dish_01.webp | CC0 | Wikideas1 | 376x640 59KB |
+| tablet | https://commons.wikimedia.org/wiki/File:Young_students_engaging_with_an_iPad_in_a_classroom_environment.jpg | CC BY 2.0 | Brad Flickinger | 640x480 30KB |
