@@ -2,15 +2,15 @@
    色の役割：緑＝お金・買う・所有、墨＝文字と主ボタン、赤＝レッドゾーンと印だけ。
    深さは3段（--sh-rest / --sh-hover / --sh-pop）に統一。境界線は --line の細い輪郭だけ。 */
 :root {
-  --paper: #f2f5f1;
+  --paper: #f3f3f3;
   --sheet: #ffffff;
-  --tint: #edf2ee;
-  --ink: #14202b;
-  --ink2: #4b5a66;
-  --ink3: #66757f;
-  --line: rgba(20,32,43,.10);
-  --rule: #b9c6cc;
-  --rule2: #e1e8e5;
+  --tint: #ebebeb;
+  --ink: #17181a;
+  --ink2: #55595e;
+  --ink3: #6b6f74;
+  --line: rgba(0,0,0,.12);
+  --rule: #c4c4c4;
+  --rule2: #e4e4e4;
   --money: #16883f;
   --money-d: #0f6b32;
   --money-t: #e3f4e9;

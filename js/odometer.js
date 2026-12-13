@@ -28,17 +28,17 @@
     }
     this.root.textContent = ''; this.root.appendChild(frag);
     this.root.style.setProperty('--emw', (n * 0.74 + Math.floor((n - 1) / 3) * 0.35 + 1.0).toFixed(2));
-    this.render(this.value, 0);
+    this.render(this.value, 0, true);
   };
 
   /* 値 v を各桁に反映。dv は直前フレームからの変化量（高速回転の判定用） */
-  Odometer.prototype.render = function (v, dv) {
+  Odometer.prototype.render = function (v, dv, settled) {
     v = Math.max(0, v);
     for (var k = 0; k < this.digits; k++) {
       var s = this.slots[k], p = Math.pow(10, k);
       var hi = Math.floor(v / p), d = hi % 10;
       var frac = k === 0 ? 0 : (v % p) / p;
-      var carry = frac > 0.9 ? (frac - 0.9) * 10 : 0;     // 下の桁が9→0に繰り上がる瞬間だけ滑らかに回す
+      var carry = !settled && frac > 0.9 ? (frac - 0.9) * 10 : 0;     // 回っている間だけ、下の桁の繰り上がりに合わせて滑らかに回す（止まったら桁をそろえる）
       var pos = d + carry;
       var off = !(hi > 0 || k === 0);
       var spin = Math.abs(dv) / p > 0.6;
@@ -55,7 +55,7 @@
     cancelAnimationFrame(this.raf);
     this.target = target;
     if (opt.instant || H.reduced() || target === this.value) {
-      var dv0 = target - this.value; this.value = target; this.render(target, 0);
+      var dv0 = target - this.value; this.value = target; this.render(target, 0, true);
       if (this.onFrame) this.onFrame(target, 0); this.root.dataset.settled = '1';
       return;
     }
@@ -69,7 +69,7 @@
       self.value = v; self.render(v, v - last); last = v;
       if (self.onFrame) self.onFrame(v, v - last);
       if (p < 1) self.raf = requestAnimationFrame(step);
-      else { self.root.dataset.settled = '1'; self.render(target, 0); }
+      else { self.root.dataset.settled = '1'; self.render(target, 0, true); }
     })(t0);
   };
 
