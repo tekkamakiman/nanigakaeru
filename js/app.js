@@ -457,7 +457,7 @@
       if (!r.ok) throw new Error('counter');
       return r.json();
     }).then(function (j) {
-      var n = parseInt(j && j.count, 10);
+      var n = parseInt(String((j && j.count) || '').replace(/[^0-9]/g, ''), 10);
       if (!isFinite(n) || n < 0) return;
       var h = heroById('access');
       if (!h) return;
