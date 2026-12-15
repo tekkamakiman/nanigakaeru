@@ -2,7 +2,7 @@
 
 すべて Wikimedia Commons から取得し、幅640px以内のWebPに変換（透過部分は白背景）。ライセンスはCommons記載の表記。CC BY / CC BY-SA の画像は作者表示が必要です（下表の作者列）。公開時の使用判断はユーザー側。
 
-収録: 90点
+収録: 103点
 
 | 商品id | 出典ページ | ライセンス | 作者 | サイズ |
 |---|---|---|---|---|
@@ -103,3 +103,9 @@
 | xbox | https://commons.wikimedia.org/wiki/File:Xbox_Series_X_2.jpg | CC BY-SA 4.0 | Der. Bellemer | 546x640 19KB |
 | starlink | https://commons.wikimedia.org/wiki/File:Starlink_dish_01.webp | CC0 | Wikideas1 | 376x640 59KB |
 | tablet | https://commons.wikimedia.org/wiki/File:Young_students_engaging_with_an_iPad_in_a_classroom_environment.jpg | CC BY 2.0 | Brad Flickinger | 640x480 30KB |
+| house | https://commons.wikimedia.org/wiki/File:Japanese_model_house_ag10.jpg | CC BY-SA 3.0 | Corpse Reviver | 640x480 35KB |
+| expo_wc | https://commons.wikimedia.org/wiki/File:Expo_2025_Toilet-5_01.JPG | Public domain | Abasaa | 640x480 34KB |
+| wedding | https://commons.wikimedia.org/wiki/File:Tokyo_Shinto_wedding_20100731_7614.jpg | CC BY-SA 4.0 | Jakub Hałun | 640x428 49KB |
+| restaurant | https://commons.wikimedia.org/wiki/File:Izakaya_Exterior_Gotanda.jpg | CC BY-SA 3.0 | Japanexperterna.se | 640x427 36KB |
+| sportscar | https://commons.wikimedia.org/wiki/File:Porsche_992_Carrera_S_coupe_IMG_5838.jpg | CC BY-SA 4.0 | Alexander Migl | 640x314 41KB |
+| medschool | https://commons.wikimedia.org/wiki/File:Tokai_University_Hospital_2.jpg | CC0 | Waka77 | 640x480 38KB |
