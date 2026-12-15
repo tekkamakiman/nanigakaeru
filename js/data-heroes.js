@@ -90,6 +90,12 @@
       budget: 150000000000000, secret: false, gov: false, boss: true,
       notes: ['Neal.fun の派生ページと同じ「1兆ドル」のスナップショット設定。円換算は1ドル＝150円の目安です。',
               '個人資産の評価額は変動が大きく、実際の数字ではありません（裏ボス）。'],
-      sources: [{ t: 'Neal.fun（派生ページの設定）', u: 'https://neal.fun/spend/' }] }
+      sources: [{ t: 'Neal.fun（派生ページの設定）', u: 'https://neal.fun/spend/' }] },
+
+    { id: 'access', q: 'みんなのアクセスで貯まったお金、使い切れる？', name: 'このサイトのアクセス数 × 10,000円', short: 'アクセス数×1万円',
+      budget: 10000, secret: false, gov: false, dynamic: true,
+      notes: ['このサイトの累計アクセス数 × 10,000円が予算です。アクセスが増えると、この予算も増えます。',
+              'アクセス数はGoatCounterで計測しています。読み込み直後の表示は仮の額で、取得でき次第いまの額に切り替わります。'],
+      sources: [] }
   ];
 })();

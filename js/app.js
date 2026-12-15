@@ -447,6 +447,26 @@
     odo.onFrame = function (v) { $('#kanji').textContent = '残り ' + H.kanji(v); };
     bind();
     renderLadder(); renderHero(true); buildShelf(true); renderRanking();
+    loadAccessBudget();
+  }
+
+  /* アクセス数主人公：GoatCounterの公開カウンターから累計を取得して予算に反映 */
+  function loadAccessBudget() {
+    if (!window.fetch) return;
+    fetch('https://nanigakaeru.goatcounter.com/counter/TOTAL.json').then(function (r) {
+      if (!r.ok) throw new Error('counter');
+      return r.json();
+    }).then(function (j) {
+      var n = parseInt(j && j.count, 10);
+      if (!isFinite(n) || n < 0) return;
+      var h = heroById('access');
+      if (!h) return;
+      h.budget = Math.max(n, 1) * 10000;
+      h.notes = ['このサイトの累計アクセス数 × 10,000円が予算です。アクセスが増えると、この予算も増えます。',
+        '現在の累計アクセス数は ' + n.toLocaleString('ja-JP') + ' 件です（GoatCounterで計測）。'];
+      renderLadder();
+      if (state.heroId === 'access') { renderHero(true); buildShelf(true); }
+    }).catch(function () { /* 取得できなければ仮の額のまま */ });
   }
   init();
 })();
