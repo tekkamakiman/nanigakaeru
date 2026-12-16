@@ -2,7 +2,7 @@
 
 すべて Wikimedia Commons から取得し、幅640px以内のWebPに変換（透過部分は白背景）。ライセンスはCommons記載の表記。CC BY / CC BY-SA の画像は作者表示が必要です（下表の作者列）。公開時の使用判断はユーザー側。
 
-収録: 103点
+収録: 112点
 
 | 商品id | 出典ページ | ライセンス | 作者 | サイズ |
 |---|---|---|---|---|
@@ -109,3 +109,12 @@
 | restaurant | https://commons.wikimedia.org/wiki/File:Izakaya_Exterior_Gotanda.jpg | CC BY-SA 3.0 | Japanexperterna.se | 640x427 36KB |
 | sportscar | https://commons.wikimedia.org/wiki/File:Porsche_992_Carrera_S_coupe_IMG_5838.jpg | CC BY-SA 4.0 | Alexander Migl | 640x314 41KB |
 | medschool | https://commons.wikimedia.org/wiki/File:Tokai_University_Hospital_2.jpg | CC0 | Waka77 | 640x480 38KB |
+| ginza | https://commons.wikimedia.org/wiki/File:Tokyo_Kyukyodo,_Ginza_-_Sep_27,_2023.jpg | CC BY 2.0 | Cambodia4kids.org Beth Kanter | 640x488 97KB |
+| codex | https://commons.wikimedia.org/wiki/File:Vinci_-_Hammer_2A.jpg | Public domain | Leonardo da Vinci (1452-1519) | 640x435 85KB |
+| kifu | https://commons.wikimedia.org/wiki/File:Kyoto_University_Clock_Tower.jpg | CC BY-SA 4.0 | Soraie8288 | 640x480 73KB |
+| hawks | https://commons.wikimedia.org/wiki/File:Fukuoka_Dome_from_west_side.JPG | CC BY-SA 4.0 | そらみみ (Soramimi) | 640x480 43KB |
+| taigei | https://commons.wikimedia.org/wiki/File:JS_Taigei%EF%BC%88SS-513%EF%BC%89.jpg | CC BY 4.0 | 海上自衛隊 | 640x427 24KB |
+| maya | https://commons.wikimedia.org/wiki/File:JS_Maya_(DDG-179).jpg | CC BY 4.0 | 海上自衛隊 | 640x480 50KB |
+| tds | https://commons.wikimedia.org/wiki/File:Tokyo_DisneySea-Volcania.jpg | CC BY-SA 2.5 | Okwhatev at en.wikipedia | 640x480 49KB |
+| seikan | https://commons.wikimedia.org/wiki/File:Seikan_Tunnel_entrance_-_dual-gauge_track.jpg | CC BY-SA 4.0 | Bmazerolles | 640x427 90KB |
+| seto | https://commons.wikimedia.org/wiki/File:JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg | CC BY-SA 4.0 | Kanchi1979 | 640x427 34KB |
