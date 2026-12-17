@@ -168,7 +168,10 @@ button { cursor: pointer; }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mult { display: flex; align-items: center; background: var(--sheet); border-radius: var(--r-ctl); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
 .mult-l { font-size: 12px; font-weight: 700; color: var(--ink2); padding: 0 12px; white-space: nowrap; }
-.mult button { flex: 1; border: 0; border-left: 1px solid var(--line); background: transparent; padding: 8px 4px; min-height: 44px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; transition: background-color .14s, color .14s; touch-action: manipulation; }
+.mult button { flex: 1; border: 0; border-left: 1px solid var(--line); background: transparent; padding: 8px 4px; min-height: 44px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; transition: background-color .14s, color .14s, transform .1s ease-out; touch-action: manipulation; }
+.mult button:active { transform: scale(.97); }
+.icon-btn { transition: transform .1s ease-out; touch-action: manipulation; }
+.icon-btn:active { transform: scale(.97); }
 .mult button.on { background: var(--money); color: #fff; }
 .shelf-note { font-size: 12.5px; color: var(--ink2); margin: 12px 2px 2px; min-height: 1.2em; }
 .hint { color: var(--ink); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
